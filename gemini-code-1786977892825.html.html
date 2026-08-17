@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KATSU SHABU - ชาบูบุฟเฟต์พรีเมียม</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --card-bg: #1E1E1E;
+      --primary-red: #E53935;
+      --accent-gold: #FFB300;
+      --text-light: #F5F5F5;
+      --text-muted: #B0BEC5;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Sukhumvit Set', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* --- Navbar --- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(18, 18, 18, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2B2B2B;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-red);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent-gold); }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover { color: var(--accent-gold); }
+
+    .btn-nav {
+      background-color: var(--accent-gold);
+      color: #121212 !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 25px;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+
+    .btn-nav:hover {
+      transform: scale(1.05);
+    }
+
+    /* --- Sections Common --- */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-light);
+    }
+
+    .section-title span { color: var(--accent-gold); }
+
+    /* --- Hero Section --- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding-top: 4rem;
+    }
+
+    .hero-text { flex: 1; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background-color: rgba(229, 57, 53, 0.15);
+      color: var(--primary-red);
+      border: 1px solid var(--primary-red);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: var(--accent-gold); }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-image-box { flex: 1; }
+
+    .hero-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      border: 1px solid #333;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 2.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      background: linear-gradient(90deg, #E53935 0%, #D32F2F 100%);
+      color: white;
+      box-shadow: 0 4px 20px rgba(229, 57, 53, 0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(229, 57, 53, 0.6);
+    }
+
+    /* --- Grid Cards (สำหรับเมนู, น้ำซุป และ สาขา) --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #2C2C2C;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 25px rgba(255, 179, 0, 0.15);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content { padding: 1.5rem; }
+
+    .card-price {
+      font-size: 2rem;
+      color: var(--primary-red);
+      font-weight: 800;
+      margin: 0.4rem 0;
+    }
+
+    .card-price span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* --- Branch Section (เพิ่มสไตล์สำหรับรูปหน้าร้าน) --- */
+    .branch-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #2C2C2C;
+      transition: all 0.3s ease;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 25px rgba(255, 179, 0, 0.15);
+    }
+
+    .branch-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .branch-info {
+      padding: 1.5rem;
+    }
+
+    .branch-info h3 {
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .branch-info p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* --- Booking Section & Form --- */
+    .booking-section {
+      background: #181818;
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      border: 1px solid #333;
+    }
+
+    .booking-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .form-group input, .form-group select {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #252525;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    /* Modal แจ้งเตือนการจอง */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 2px solid var(--accent-gold);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .modal-content h3 {
+      color: var(--accent-gold);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 1rem; }
+      nav a { margin-left: 1rem; font-size: 0.9rem; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero-img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="logo">KATSU <span>SHABU</span></a>
+    <nav>
+      <a href="#menu">เมนู/ราคา</a>
+      <a href="#soups">น้ำซุปเด็ด</a>
+      <a href="#branches">สาขา</a>
+      <a href="#booking" class="btn-nav">จองโต๊ะออนไลน์</a>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">PROMOTION · BUFFET KANSAI</span>
+      <h1>สัมผัสความซดร้อน<br><span>เนื้อสไลซ์พรีเมียม</span></h1>
+      <p>อิ่มอร่อยกับชาบูสไตล์คันไซแท้ วัตถุดิบนำเข้าพรีเมียม ลายหินสวย น้ำซุปซดเข้มข้น ร้อนๆ พร้อมเสิร์ฟแล้ววันนี้</p>
+      <a href="#booking" class="btn-primary">จองโต๊ะล่วงหน้า (เริ่มต้น 399.-)</a>
+    </div>
+    <div class="hero-image-box">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80" alt="Hotpot Shabu" class="hero-img">
+    </div>
+  </section>
+
+  <!-- 1. หน้า เมนู/ราคา -->
+  <section id="menu">
+    <h2 class="section-title">PACKAGE BUFFET - <span>เมนู & ราคา</span></h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1547928576-a4a33237cbc3?auto=format&fit=crop&w=500&q=80" alt="Standard Set" class="card-img">
+        <div class="card-content">
+          <h3>Standard Set</h3>
+          <div class="card-price">399.- <span>/ ท่าน</span></div>
+          <p>หมูสันคอ, สามชั้นสไลซ์, ตับหมู, ลูกชิ้นพรีเมียม และผักสดรวมกว่า 20 รายการ</p>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: var(--accent-gold);">
+        <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=500&q=80" alt="Premium Wagyu Set" class="card-img">
+        <div class="card-content">
+          <h3>Premium Wagyu</h3>
+          <div class="card-price" style="color: var(--accent-gold);">599.- <span>/ ท่าน</span></div>
+          <p>เนื้อวากิวออสเตรเลีย, เนื้อริบอาย, หมูคุโรบูตะ, ซูชิแซลมอน และไอศกรีม</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512132411229-c30391241dd8?auto=format&fit=crop&w=500&q=80" alt="Ultimate Seafood Set" class="card-img">
+        <div class="card-content">
+          <h3>Ultimate Seafood</h3>
+          <div class="card-price">899.- <span>/ ท่าน</span></div>
+          <p>กุ้งแม่น้ำ, หอยเชลล์ฮอกไกโด, แซลมอนซาชิมิสด, เนื้อวากิว A5 และเมนูพิเศษ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. หน้า น้ำซุปเด็ด -->
+  <section id="soups" style="background-color: #161616;">
+    <h2 class="section-title">SIGNATURE SOUP - <span>น้ำซุปเด็ดประจำร้าน</span></h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80" alt="น้ำซุปดำสุกี้ยากี้" class="card-img">
+        <div class="card-content">
+          <h3>1. ซุปดำสุกี้ยากี้ญี่ปุ่น</h3>
+          <p>หอมกลมกล่อมด้วยโชยุแท้จากญี่ปุ่น ต้มกับเนื้อสไลซ์แล้วจิ้มไข่ดิบ อร่อยแสงออกปาก</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="น้ำซุปหม่าล่าเข้มข้น" class="card-img">
+        <div class="card-content">
+          <h3>2. ซุปหม่าล่าเสฉวน</h3>
+          <p>เผ็ดชาสะใจ เคี่ยวด้วยเครื่องเทศเสฉวนกว่า 15 ชนิด สำหรับสายชอบความเผ็ดร้อน</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80" alt="น้ำซุปต้มยำน้ำข้น" class="card-img">
+        <div class="card-content">
+          <h3>3. ซุปต้มยำมันกุ้งน้ำข้น</h3>
+          <p>รสชาติไทยแท้ แซ่บจัดจ้าน ใส่มันกุ้งเคี่ยวจนหอมมัน ซดร้อนๆ เข้ากันดีมาก</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. หน้า สาขา (เพิ่มรูปภาพบรรยากาศหน้าร้านเรียบร้อยแล้ว) -->
+  <section id="branches">
+    <h2 class="section-title">LOCATION - <span>สาขาที่เปิดให้บริการ</span></h2>
+    <div class="grid">
+      
+      <!-- สาขา 1 -->
+      <div class="branch-card">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="รูปหน้าร้าน สาขาสยาม" class="branch-img">
+        <div class="branch-info">
+          <h3>📍 สาขา สยามสแควร์ (Siam Square)</h3>
+          <p>ชั้น 3 ศูนย์การค้าสยามสแควร์วัน<br>เปิดทุกวัน: 10:00 - 22:00 น.</p>
+          <button class="btn-primary" style="width:100%;" onclick="alert('กำลังเปิดแผนที่ Google Maps สาขาสยามสแควร์...')">ดูแผนที่ร้าน</button>
+        </div>
+      </div>
+
+      <!-- สาขา 2 -->
+      <div class="branch-card">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="รูปหน้าร้าน สาขาลาดพร้าว" class="branch-img">
+        <div class="branch-info">
+          <h3>📍 สาขา เซ็นทรัลลาดพร้าว</h3>
+          <p>ชั้น 4 โซนร้านอาหาร เซ็นทรัลลาดพร้าว<br>เปิดทุกวัน: 10:00 - 22:00 น.</p>
+          <button class="btn-primary" style="width:100%;" onclick="alert('กำลังเปิดแผนที่ Google Maps สาขาเซ็นทรัลลาดพร้าว...')">ดูแผนที่ร้าน</button>
+        </div>
+      </div>
+
+      <!-- สาขา 3 -->
+      <div class="branch-card">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="รูปหน้าร้าน สาขาเมกาบางนา" class="branch-img">
+        <div class="branch-info">
+          <h3>📍 สาขา เมกาบางนา (Mega Bangna)</h3>
+          <p>ชั้น 1 โซน Foodwalk<br>เปิดทุกวัน: 10:00 - 22:00 น.</p>
+          <button class="btn-primary" style="width:100%;" onclick="alert('กำลังเปิดแผนที่ Google Maps สาขาเมกาบางนา...')">ดูแผนที่ร้าน</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. หน้า จองโต๊ะออนไลน์ -->
+  <section id="booking">
+    <div class="booking-section">
+      <h2 class="section-title">BOOK A TABLE - <span>จองโต๊ะออนไลน์</span></h2>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-group">
+          <label>เลือกสาขา:</label>
+          <select required>
+            <option value="">-- กรุณาเลือกสาขา --</option>
+            <option value="siam">สาขา สยามสแควร์</option>
+            <option value="ladprao">สาขา เซ็นทรัลลาดพร้าว</option>
+            <option value="bangna">สาขา เมกาบางนา</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ชื่อผู้จอง:</label>
+          <input type="text" placeholder="ระบุชื่อ-นามสกุล" required>
+        </div>
+
+        <div class="form-group">
+          <label>เบอร์โทรศัพท์:</label>
+          <input type="tel" placeholder="08X-XXX-XXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label>จำนวนลูกค้า (ท่าน):</label>
+          <input type="number" min="1" max="20" value="2" required>
+        </div>
+
+        <div class="form-group">
+          <label>วันที่ต้องการจอง:</label>
+          <input type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label>รอบเวลา:</label>
+          <select required>
+            <option value="11:00">11:00 น.</option>
+            <option value="13:00">13:00 น.</option>
+            <option value="17:00">17:00 น.</option>
+            <option value="19:00">19:00 น.</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 1rem; width: 100%;">ยืนยันการจองโต๊ะ</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal ป๊อปอัปแจ้งเตือนเมื่อจองสำเร็จ -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h3>🎉 จองโต๊ะสำเร็จ!</h3>
+      <p style="margin-bottom: 1.5rem; color: #B0BEC5;">ทางร้านได้รับข้อมูลเรียบร้อยแล้ว<br>จะส่ง SMS ยืนยันไปยังเบอร์โทรศัพท์ของคุณครับ</p>
+      <button class="btn-primary" onclick="closeModal()">ตกลง</button>
+    </div>
+  </div>
+
+  <script>
+    // ระบบเมื่อกดส่งฟอร์มจองโต๊ะ
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // ป้องกันหน้าเพจรีเฟรช
+      document.getElementById('successModal').style.display = 'flex';
+    });
+
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+      document.getElementById('bookingForm').reset();
+    }
+  </script>
+
+</body>
+</html>
